@@ -15,6 +15,8 @@ export interface ProfilContent {
   };
   maksud: string;
   tujuan: string[];
+  fungsi?: string;
+  prinsip?: string;
 }
 
 export interface ProfilKetuaContent {
@@ -35,6 +37,7 @@ export interface VisiMisiContent {
   type: "visi-misi";
   visi: string;
   misi: string[];
+  fungsiKhusus?: string[];
   moto: string;
 }
 

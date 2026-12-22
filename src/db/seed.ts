@@ -1,5 +1,6 @@
 import "dotenv/config";
 import { db } from "./index";
+import { LAMBANG_AD, PROFIL_AD, VISI_MISI_AD } from "./konten-ad";
 import { categories, posts, pages, documents, signatories } from "./schema";
 import { users } from "@blawness/admin-kit/schema";
 import { eq } from "drizzle-orm";
@@ -105,7 +106,6 @@ async function seed() {
       content: JSON.stringify({
         type: "profil",
         tentang: "LIPAN-RI adalah Lembaga Investigasi dan Pengawasan Aset Negara Republik Indonesia, suatu Lembaga independen milik masyarakat yang berperan aktif dan bersinergi bersama Pemerintah. Melaksanakan pengawasan secara terpadu dan terarah serta terintegrasi terhadap berbagai permasalahan masyarakat dan pemerintah pusat maupun daerah mengenai aset-aset negara dan kekayaan milik Negara yang diselesaikan berdasarkan Peraturan perundang undangan yang berlaku dan secara transparan.",
-        berdiri: "LIPAN-RI berdiri bulan Juli 2017 yang disahkan oleh Kementerian Hukum dan Hak Asasi Manusia dan diumumkan di Berita Negara dan Tambahan Berita Negara.",
         kasus: [
           "Membantu penyelesaian kasus mafia tanah",
           "Membantu dan mendampingi masyarakat dalam penyelesaian proses pembuatan sertipikat (SHM, SHGB)",
@@ -117,14 +117,7 @@ async function seed() {
           menengah: ["Inventarisasi perihal aset-aset milik Negara", "Program pemetaan aset-aset milik Negara yang dianggap masih terlantar", "Program pengelolaan aset Negara berupa Sertifikat kepemilikan tanah"],
           panjang: ["Melakukan penyelamatan, pengamanan, dan pengawasan aset milik Negara secara menyeluruh dan profesional", "Melakukan koordinasi perihal pemanfaatan & pengelolaan aset milik Negara yang dianggap masih terlantar untuk menjadikan aset yang produktif dan bernilai ekonomis"],
         },
-        maksud: "Memperhatikan pola pandang kerja yang ditujukan kepada Pengamanan, Pengawasan dan Penyelesaian aset-aset milik Negara yang berada diseluruh Wilayah Republik Indonesia guna mengantisipasi dan mengatasi kerusakan, kehilangan, dan penghapusan asset milik Negara yang dikuasai oleh pihak-pihak yang tidak bertanggung jawab.",
-        tujuan: [
-          "Mendukung dan mengawasi program Nawacita Presiden dan program di Kementrian ATR/BPN RI",
-          "Bekerja sama dengan jajaran Badan Pertanahan Nasional (BPN) seluruh Indonesia untuk mensukseskan program Pendaftaran Tanah Sistimatis Lengkap (PTSL)",
-          "Melaporkan berbagai bentuk penyimpangan dan kendala-kendala yang ditemukan di lapangan",
-          "Investigasi Pengawasan, Pengamanan, Pengelolaan dipantau secara dini sebelum terjadi penyimpangan",
-          "Menjadi wadah atau jembatan menerima aspirasi permasalahan baik dari masyarakat dan melibatkan pemerintah untuk diselesaikan dengan berdasarkan kebenaran dan Undang-undang yang berlaku",
-        ],
+        ...PROFIL_AD,
       }),
       metaDescription: "Profil LIPAN RI — Lembaga Investigasi dan Pengawasan Aset Negara, program kerja, maksud dan tujuan",
     },
@@ -181,12 +174,7 @@ async function seed() {
       title: "Visi Misi & Motto",
       content: JSON.stringify({
         type: "visi-misi",
-        visi: "Mengawasi, menyelamatkan, investigasi, pemantauan, pemeliharaan serta pencatatan barang aset milik Negara dan Masyarakat di seluruh wilayah Negara Kesatuan Republik Indonesia.",
-        misi: [
-          "Melakukan investigasi, pengamanan dan pengawasan aset milik negara dan masyarakat secara menyeluruh dan profesional serta berkelanjutan dan berkeadilan",
-          "Melakukan koordinasi perihal pemanfaatan dan pengelolaan aset milik Negara dan Masyarakat",
-          "Membantu Masyarakat Dalam Pelayanan Pertanahan",
-        ],
+        ...VISI_MISI_AD,
         moto: "Melayani, Membantu, Dipercaya",
       }),
       metaDescription: "Visi, Misi, dan Motto LIPAN RI",
@@ -240,15 +228,7 @@ async function seed() {
       title: "Arti Lambang",
       content: JSON.stringify({
         type: "lambang",
-        elemen: [
-          { nama: "Segi Lima", arti: "Berazaskan Pancasila dan UUD 1945" },
-          { nama: "Warna Biru Tua", arti: "Mengedepankan kepercayaan dan profesionalisme" },
-          { nama: "Sayap (7 bulu)", arti: "Awal berdirinya LIPAN-RI pada bulan ke-7 (Juli) tahun 2017" },
-          { nama: "Bintang", arti: "Ketaatan pada Hukum dan keyakinan terhadap Tuhan Yang Maha Esa" },
-          { nama: "Bumi", arti: "Wadah pekerjaan LIPAN-RI yang berhubungan langsung dengan tanah dan unsur bumi" },
-          { nama: "Padi dan Kapas", arti: "Pangan dan sandang — kebutuhan pokok rakyat Indonesia, melambangkan kesejahteraan" },
-          { nama: "Pita \"Setya Bhakti Pertiwi\"", arti: "Identitas LIPAN-RI yang bersih dan independen serta siap melindungi ibu pertiwi" },
-        ],
+        ...LAMBANG_AD,
       }),
       metaDescription: "Arti Lambang LIPAN RI — makna dari setiap elemen logo",
     },
