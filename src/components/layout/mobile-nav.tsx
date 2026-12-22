@@ -19,6 +19,7 @@ const navLinks = [
       { label: "Visi Misi", href: "/tentang-kami/visi-misi" },
       { label: "Struktur", href: "/tentang-kami/struktur" },
       { label: "Legalitas", href: "/tentang-kami/legalitas" },
+      { label: "AD/ART", href: "/tentang-kami/ad-art" },
       { label: "Arti Lambang", href: "/tentang-kami/arti-lambang" },
     ],
   },

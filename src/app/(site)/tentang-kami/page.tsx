@@ -1,6 +1,6 @@
 import Link from "next/link";
 import type { Metadata } from "next";
-import { Shield, User, Eye, Building2, FileText, Pentagon } from "lucide-react";
+import { Shield, User, Eye, Building2, FileText, BookOpen, Pentagon } from "lucide-react";
 
 export const metadata: Metadata = {
   title: "Tentang Kami",
@@ -12,6 +12,7 @@ const menuItems = [
   { slug: "visi-misi", title: "Visi Misi & Motto", desc: "Visi, misi, fungsi khusus, dan motto LIPAN RI", icon: Eye },
   { slug: "struktur", title: "Struktur Organisasi", desc: "Susunan organisasi dan divisi", icon: Building2 },
   { slug: "legalitas", title: "Legalitas Lembaga", desc: "Akte, SK Kemenkumham, NPWP, rekening", icon: FileText },
+  { slug: "ad-art", title: "AD/ART", desc: "Anggaran Dasar dan Anggaran Rumah Tangga LIPAN RI", icon: BookOpen },
   { slug: "arti-lambang", title: "Arti Lambang", desc: "Makna dari setiap elemen logo LIPAN RI", icon: Pentagon },
 ];
 
