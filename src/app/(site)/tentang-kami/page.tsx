@@ -7,9 +7,9 @@ export const metadata: Metadata = {
 };
 
 const menuItems = [
-  { slug: "sekilas-lipan-ri", title: "Profil Lembaga", desc: "Tentang LIPAN RI, program kerja, maksud & tujuan", icon: Shield },
+  { slug: "sekilas-lipan-ri", title: "Profil Lembaga", desc: "Tentang LIPAN RI, program kerja, maksud, tujuan, fungsi & prinsip", icon: Shield },
   { slug: "profil-ketua", title: "Profil Ketua", desc: "Latar belakang, pendidikan, dan pengalaman Harun Prayitno", icon: User },
-  { slug: "visi-misi", title: "Visi Misi & Motto", desc: "Arah dan prinsip LIPAN RI", icon: Eye },
+  { slug: "visi-misi", title: "Visi Misi & Motto", desc: "Visi, misi, fungsi khusus, dan motto LIPAN RI", icon: Eye },
   { slug: "struktur", title: "Struktur Organisasi", desc: "Susunan organisasi dan divisi", icon: Building2 },
   { slug: "legalitas", title: "Legalitas Lembaga", desc: "Akte, SK Kemenkumham, NPWP, rekening", icon: FileText },
   { slug: "arti-lambang", title: "Arti Lambang", desc: "Makna dari setiap elemen logo LIPAN RI", icon: Pentagon },

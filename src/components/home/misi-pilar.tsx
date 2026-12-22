@@ -27,7 +27,7 @@ export function MisiPilar() {
         </h2>
         <div className="mx-auto my-4 h-1 w-16 rounded-full bg-gradient-to-r from-brand-500 to-gold-400" />
         <p className="text-muted-foreground leading-relaxed">
-          Mengawasi, menyelamatkan, investigasi, pemantauan, pemeliharaan serta
+          Mengawasi, melakukan investigasi, pemantauan, pemeliharaan serta
           pencatatan barang aset milik Negara dan Masyarakat di seluruh wilayah
           Negara Kesatuan Republik Indonesia.
         </p>

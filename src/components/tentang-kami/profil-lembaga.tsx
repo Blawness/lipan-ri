@@ -1,6 +1,6 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { Shield, Eye, Archive, Target, Clock } from "lucide-react";
+import { Shield, Eye, Archive, Target, Clock, Briefcase, Scale } from "lucide-react";
 import type { ProfilContent } from "@/lib/page-content";
 
 export function ProfilLembaga({ data }: { data: ProfilContent }) {
@@ -97,13 +97,41 @@ export function ProfilLembaga({ data }: { data: ProfilContent }) {
             </CardTitle>
           </CardHeader>
           <CardContent>
-            <ol className="list-decimal list-inside space-y-1 text-sm text-muted-foreground">
-              {data.tujuan.map((t: string, i: number) => (
-                <li key={i}>{t}</li>
-              ))}
-            </ol>
+            {data.tujuan.length === 1 ? (
+              <p className="text-sm text-muted-foreground leading-relaxed">{data.tujuan[0]}</p>
+            ) : (
+              <ol className="list-decimal list-inside space-y-1 text-sm text-muted-foreground">
+                {data.tujuan.map((t: string, i: number) => (
+                  <li key={i}>{t}</li>
+                ))}
+              </ol>
+            )}
           </CardContent>
         </Card>
+        {data.fungsi && (
+          <Card className="border-navy-100">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-navy-900 text-lg">
+                <Briefcase className="h-4 w-4" /> Fungsi
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground leading-relaxed">{data.fungsi}</p>
+            </CardContent>
+          </Card>
+        )}
+        {data.prinsip && (
+          <Card className="border-navy-100">
+            <CardHeader>
+              <CardTitle className="flex items-center gap-2 text-navy-900 text-lg">
+                <Scale className="h-4 w-4" /> Prinsip
+              </CardTitle>
+            </CardHeader>
+            <CardContent>
+              <p className="text-sm text-muted-foreground leading-relaxed">{data.prinsip}</p>
+            </CardContent>
+          </Card>
+        )}
       </div>
     </div>
   );

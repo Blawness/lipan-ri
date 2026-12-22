@@ -1,5 +1,5 @@
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { Eye, Target, Heart } from "lucide-react";
+import { Eye, Target, Heart, ListChecks } from "lucide-react";
 import type { VisiMisiContent } from "@/lib/page-content";
 
 export function VisiMisi({ data }: { data: VisiMisiContent }) {
@@ -50,6 +50,23 @@ export function VisiMisi({ data }: { data: VisiMisiContent }) {
           </CardContent>
         </Card>
       </div>
+
+      {data.fungsiKhusus && (
+        <Card className="border-navy-100 mt-6">
+          <CardHeader>
+            <CardTitle className="flex items-center gap-2 text-navy-900">
+              <ListChecks className="h-5 w-5" /> Fungsi Khusus
+            </CardTitle>
+          </CardHeader>
+          <CardContent>
+            <ol className="list-decimal list-outside pl-5 space-y-2 text-sm text-muted-foreground">
+              {data.fungsiKhusus.map((f, i) => (
+                <li key={i}>{f}</li>
+              ))}
+            </ol>
+          </CardContent>
+        </Card>
+      )}
     </div>
   );
 }
