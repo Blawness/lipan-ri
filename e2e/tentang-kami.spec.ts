@@ -1,7 +1,7 @@
 import { test, expect } from "./fixtures";
 
 test.describe("Tentang Kami", () => {
-  test("halaman indeks menampilkan 6 menu", async ({ page }) => {
+  test("halaman indeks menampilkan 7 menu", async ({ page }) => {
     await page.goto("/tentang-kami");
     await expect(page.getByRole("heading", { level: 1, name: "Tentang Kami" })).toBeVisible();
     for (const t of [
@@ -10,6 +10,7 @@ test.describe("Tentang Kami", () => {
       "Visi Misi & Motto",
       "Struktur Organisasi",
       "Legalitas Lembaga",
+      "AD/ART",
       "Arti Lambang",
     ]) {
       await expect(page.getByRole("heading", { name: t })).toBeVisible();
@@ -56,6 +57,19 @@ test.describe("Tentang Kami", () => {
     await page.goto("/tentang-kami");
     await page.getByRole("main").getByRole("link", { name: /Struktur Organisasi/ }).click();
     await expect(page).toHaveURL(/\/tentang-kami\/struktur/);
+  });
+});
+
+test.describe("AD/ART — khusus baca", () => {
+  test("menampilkan kedua dokumen tanpa tautan unduh", async ({ page }) => {
+    await page.goto("/tentang-kami/ad-art");
+    const main = page.getByRole("main");
+    await expect(page.getByAltText("Anggaran Dasar halaman 1 dari 21")).toBeVisible();
+
+    await main.getByRole("button", { name: "Anggaran Rumah Tangga" }).click();
+    await expect(page.getByAltText("Anggaran Rumah Tangga halaman 1 dari 10")).toBeVisible();
+
+    await expect(main.locator('a[href$=".pdf"], a[download]')).toHaveCount(0);
   });
 });
 
